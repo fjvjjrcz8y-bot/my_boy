@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ты будешь моим парнем? 💖</title>
+
+    <!-- Pixel-шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ---------- ГЛОБАЛЬНЫЙ СБРОС ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f8d7e6;
+            font-family: 'Press Start 2P', monospace;
+            image-rendering: pixelated;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ---------- МАЙНКРАФТ-ФОН (небо + травка) ---------- */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, #ffb6d9 0%, #ffd1e8 40%, #fce4ec 70%, #f8d7e6 100%);
+            z-index: -2;
+        }
+
+        .grass-deco {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background:
+                repeating-linear-gradient(90deg,
+                    #7cb342 0px, #7cb342 16px,
+                    #8bc34a 16px, #8bc34a 32px,
+                    #7cb342 32px, #7cb342 48px,
+                    #8bc34a 48px, #8bc34a 64px);
+            background-size: 64px 16px;
+            background-position: 0 0;
+            z-index: -1;
+            image-rendering: pixelated;
+            border-top: 4px solid #5d8c2b;
+            box-shadow: 0 -8px 0 #4a7a1f;
+        }
+        .grass-deco::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background:
+                repeating-linear-gradient(90deg,
+                    #8bc34a 0px, #8bc34a 8px,
+                    #7cb342 8px, #7cb342 16px,
+                    #8bc34a 16px, #8bc34a 24px,
+                    #7cb342 24px, #7cb342 32px);
+            background-size: 32px 20px;
+            image-rendering: pixelated;
+            opacity: 0.6;
+        }
+
+        /* ---------- ОСНОВНАЯ КАРТОЧКА (как сундук) ---------- */
+        .minecraft-card {
+            background: #fce4ec;
+            border: 8px solid #f06292;
+            padding: 40px 36px 36px;
+            max-width: 640px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow:
+                12px 12px 0 #d81b60,
+                inset -4px -4px 0 #d81b60,
+                inset 4px 4px 0 #f8bbd0,
+                0 0 0 4px #f8bbd0,
+                0 0 0 8px #f06292;
+            image-rendering: pixelated;
+            z-index: 2;
+            backdrop-filter: blur(2px);
+        }
+
+        .minecraft-card::before {
+            content: '◆';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            color: #f06292;
+            text-shadow: 0 4px 0 #d81b60;
+        }
+
+        .question {
+            font-size: 26px;
+            color: #880e4f;
+            text-shadow: 4px 4px 0 #f8bbd0, 6px 6px 0 #d81b60;
+            letter-spacing: 2px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .question .heart {
+            color: #e91e63;
+            display: inline-block;
+            animation: pulse 0.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.3);
+            }
+        }
+
+        .sub-text {
+            font-size: 12px;
+            color: #ad1457;
+            background: #f8bbd0;
+            padding: 10px 14px;
+            border: 4px solid #f06292;
+            display: inline-block;
+            margin-bottom: 28px;
+            letter-spacing: 1px;
+            box-shadow: inset -2px -2px 0 #d81b60, inset 2px 2px 0 #fce4ec;
+            image-rendering: pixelated;
+        }
+
+        /* ---------- БЛОК С КНОПКАМИ (относительный для позиционирования "ДА") ---------- */
+        .button-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            position: relative;
+            min-height: 120px;
+        }
+
+        /* ---------- ОБЩИЙ СТИЛЬ КНОПОК ---------- */
+        .btn {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 22px;
+            padding: 18px 36px;
+            border: 6px solid #4a148c;
+            cursor: pointer;
+            image-rendering: pixelated;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: #f8bbd0;
+            color: #4a148c;
+            box-shadow: 8px 8px 0 #4a148c, inset -4px -4px 0 #4a148c, inset 4px 4px 0 #fce4ec;
+            transition: transform 0.08s;
+            touch-action: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0 #4a148c, inset -4px -4px 0 #4a148c, inset 4px 4px 0 #fce4ec;
+        }
+
+        /* ---------- КНОПКА "ДА" (остаётся в карточке) ---------- */
+        .btn-yes {
+            background: #f06292;
+            border-color: #880e4f;
+            color: #fff;
+            box-shadow: 8px 8px 0 #880e4f, inset -4px -4px 0 #880e4f, inset 4px 4px 0 #f8bbd0;
+            animation: glow-yes 1.2s ease-in-out infinite alternate;
+            flex-shrink: 0;
+        }
+        .btn-yes:hover {
+            background: #ec407a;
+            transform: scale(1.02);
+        }
+        .btn-yes:active {
+            transform: translate(4px, 4px) scale(0.98);
+            box-shadow: 4px 4px 0 #880e4f, inset -4px -4px 0 #880e4f, inset 4px 4px 0 #f8bbd0;
+        }
+
+        @keyframes glow-yes {
+            0% {
+                box-shadow: 8px 8px 0 #880e4f, inset -4px -4px 0 #880e4f, inset 4px 4px 0 #f8bbd0, 0 0 12px #f06292;
+            }
+            100% {
+                box-shadow: 8px 8px 0 #880e4f, inset -4px -4px 0 #880e4f, inset 4px 4px 0 #f8bbd0, 0 0 28px #ec407a;
+            }
+        }
+
+        /* ---------- КНОПКА "НЕТ" (теперь fixed, бегает по всему экрану) ---------- */
+        .no-container {
+            position: fixed;
+            /* привязана к окну */
+            z-index: 9999;
+            touch-action: none;
+            pointer-events: auto;
+            /* чтобы ловить все события */
+            transition: left 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
+                top 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: left, top;
+            /* оптимизация */
+        }
+
+        .btn-no {
+            background: #ce93d8;
+            border-color: #4a148c;
+            color: #4a148c;
+            box-shadow: 8px 8px 0 #4a148c, inset -4px -4px 0 #4a148c, inset 4px 4px 0 #f3e5f5;
+            white-space: nowrap;
+            transition: transform 0.08s, box-shadow 0.08s;
+        }
+
+        .btn-no:hover {
+            background: #ba68c8;
+            transform: scale(0.95);
+            /* лёгкий эффект испуга */;
+        }
+
+        .btn-no:active {
+            transform: scale(0.9);
+            box-shadow: 4px 4px 0 #4a148c, inset -4px -4px 0 #4a148c, inset 4px 4px 0 #f3e5f5;
+        }
+
+        /* ---------- ПОПАП ПОСЛЕ "ДА" ---------- */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(136, 14, 79, 0.6);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            image-rendering: pixelated;
+        }
+        .popup-overlay.active {
+            display: flex;
+        }
+
+        .popup-box {
+            background: #fce4ec;
+            border: 8px solid #f06292;
+            padding: 40px 44px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 16px 16px 0 #880e4f, inset -4px -4px 0 #d81b60, inset 4px 4px 0 #f8bbd0;
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            image-rendering: pixelated;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5) rotate(-6deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .popup-box h2 {
+            font-size: 28px;
+            color: #880e4f;
+            text-shadow: 4px 4px 0 #f8bbd0;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        .popup-box p {
+            font-size: 14px;
+            color: #ad1457;
+            line-height: 2;
+            margin-bottom: 20px;
+            background: #f8bbd0;
+            padding: 14px;
+            border: 4px solid #f06292;
+            box-shadow: inset -2px -2px 0 #d81b60, inset 2px 2px 0 #fce4ec;
+        }
+        .popup-box .btn-close {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 16px;
+            padding: 14px 32px;
+            background: #f06292;
+            border: 6px solid #880e4f;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 6px 6px 0 #880e4f, inset -4px -4px 0 #880e4f, inset 4px 4px 0 #f8bbd0;
+            transition: 0.08s;
+            image-rendering: pixelated;
+        }
+        .popup-box .btn-close:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0 #880e4f, inset -4px -4px 0 #880e4f, inset 4px 4px 0 #f8bbd0;
+        }
+
+        /* ---------- ЛЕТАЮЩИЕ СЕРДЕЧКИ ---------- */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .heart-particle {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.7;
+            animation: floatUp linear forwards;
+            pointer-events: none;
+            color: #e91e63;
+            text-shadow: 0 0 12px #f06292;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.4) rotate(0deg);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ---------- АДАПТИВ ---------- */
+        @media (max-width: 600px) {
+            .minecraft-card {
+                padding: 24px 16px 28px;
+                border-width: 6px;
+                box-shadow: 8px 8px 0 #d81b60, inset -3px -3px 0 #d81b60, inset 3px 3px 0 #f8bbd0, 0 0 0 4px #f8bbd0, 0 0 0 8px #f06292;
+            }
+            .question {
+                font-size: 18px;
+                text-shadow: 2px 2px 0 #f8bbd0, 4px 4px 0 #d81b60;
+            }
+            .btn {
+                font-size: 16px;
+                padding: 14px 24px;
+                box-shadow: 6px 6px 0 #4a148c, inset -3px -3px 0 #4a148c, inset 3px 3px 0 #fce4ec;
+            }
+            .btn-yes {
+                box-shadow: 6px 6px 0 #880e4f, inset -3px -3px 0 #880e4f, inset 3px 3px 0 #f8bbd0;
+            }
+            .button-wrapper {
+                gap: 20px;
+                min-height: 100px;
+            }
+            .sub-text {
+                font-size: 10px;
+                padding: 8px 12px;
+            }
+            .popup-box {
+                padding: 28px 20px;
+            }
+            .popup-box h2 {
+                font-size: 20px;
+            }
+            .popup-box p {
+                font-size: 12px;
+            }
+            .no-container {
+                transition: left 0.1s cubic-bezier(0.34, 1.56, 0.64, 1),
+                    top 0.1s cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+        }
+
+        @media (max-width: 400px) {
+            .question {
+                font-size: 14px;
+            }
+            .btn {
+                font-size: 12px;
+                padding: 10px 16px;
+                border-width: 4px;
+            }
+            .button-wrapper {
+                gap: 12px;
+                min-height: 80px;
+            }
+            .minecraft-card {
+                padding: 16px 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фоновая травка -->
+    <div class="grass-deco"></div>
+
+    <!-- Контейнер для летающих сердечек -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- ========== ОСНОВНАЯ КАРТОЧКА ========== -->
+    <div class="minecraft-card">
+
+        <div class="question">
+            Will u be <br />
+            my boy? <span class="heart">❤</span>
+        </div>
+
+        <div class="sub-text">✦ answer honestly ✦</div>
+
+        <div class="button-wrapper" id="buttonWrapper">
+            <!-- КНОПКА "ДА" -->
+            <button class="btn btn-yes" id="yesBtn">YES!</button>
+        </div>
+
+    </div>
+
+    <!-- ========== КНОПКА "НЕТ" (отдельно, fixed) ========== -->
+    <div class="no-container" id="noContainer">
+        <button class="btn btn-no" id="noBtn">NO</button>
+    </div>
+
+    <!-- ========== ПОПАП ========== -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-box">
+            <h2>💖 REALLY?! 💖</h2>
+            <p>
+                I AM SO GLAD! ❤️<br />
+                YOU - MY BOY! 🥰<br />
+                <span style="font-size:28px; display:block; margin-top:10px;">✨💕✨</span>
+            </p>
+            <button class="btn-close" id="closePopup">♥ HUGS ♥</button>
+        </div>
+    </div>
+
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // --- ЭЛЕМЕНТЫ ---
+            const noContainer = document.getElementById('noContainer');
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const popup = document.getElementById('popupOverlay');
+            const closePopup = document.getElementById('closePopup');
+            const heartsContainer = document.getElementById('heartsContainer');
+
+            // --- СОСТОЯНИЕ ---
+            let isMoving = false;
+
+            // --- ПОЛУЧЕНИЕ РАЗМЕРОВ КНОПКИ "НЕТ" ---
+            function getNoBtnRect() {
+                return noBtn.getBoundingClientRect();
+            }
+
+            // --- ГЕНЕРАЦИЯ СЛУЧАЙНОЙ ПОЗИЦИИ ПО ВСЕМУ ЭКРАНУ ---
+            function getRandomScreenPosition() {
+                const btnRect = getNoBtnRect();
+                const padding = 16; // отступ от краёв
+
+                const maxX = window.innerWidth - btnRect.width - padding;
+                const maxY = window.innerHeight - btnRect.height - padding;
+
+                // Если кнопка вдруг больше окна — прижимаем к левому верхнему углу
+                if (maxX < 0 || maxY < 0) {
+                    return { x: padding, y: padding };
+                }
+
+                let x = Math.random() * maxX;
+                let y = Math.random() * maxY;
+
+                // Защита от перекрытия с карточкой (чтобы не налезала на "ДА")
+                const card = document.querySelector('.minecraft-card');
+                const cardRect = card.getBoundingClientRect();
+                const margin = 30;
+
+                // Проверяем, не попадает ли кнопка на карточку
+                const btnLeft = x;
+                const btnTop = y;
+                const btnRight = x + btnRect.width;
+                const btnBottom = y + btnRect.height;
+
+                const overlapX = btnRight > cardRect.left - margin && btnLeft < cardRect.right + margin;
+                const overlapY = btnBottom > cardRect.top - margin && btnTop < cardRect.bottom + margin;
+
+                if (overlapX && overlapY) {
+                    // Пытаемся переместить в случайную сторону от карточки
+                    const side = Math.floor(Math.random() * 4); // 0-вверх, 1-вниз, 2-влево, 3-вправо
+                    const offset = 80;
+                    switch (side) {
+                        case 0:
+                            y = Math.max(padding, cardRect.top - btnRect.height - offset);
+                            break;
+                        case 1:
+                            y = Math.min(maxY, cardRect.bottom + offset);
+                            break;
+                        case 2:
+                            x = Math.max(padding, cardRect.left - btnRect.width - offset);
+                            break;
+                        case 3:
+                            x = Math.min(maxX, cardRect.right + offset);
+                            break;
+                    }
+                    // Ещё раз проверим границы
+                    x = Math.min(maxX, Math.max(padding, x));
+                    y = Math.min(maxY, Math.max(padding, y));
+                }
+
+                return { x, y };
+            }
+
+            // --- ПЕРЕМЕЩЕНИЕ КНОПКИ "НЕТ" ---
+            function moveNoButton() {
+                if (isMoving) return;
+                isMoving = true;
+
+                const pos = getRandomScreenPosition();
+
+                // Применяем новые координаты
+                noContainer.style.left = pos.x + 'px';
+                noContainer.style.top = pos.y + 'px';
+
+                // Небольшой "испуганный" эффект
+                noBtn.style.transform = 'scale(0.92)';
+                setTimeout(() => {
+                    noBtn.style.transform = 'scale(1)';
+                }, 100);
+
+                setTimeout(() => {
+                    isMoving = false;
+                }, 150);
+            }
+
+            // --- ИНИЦИАЛИЗАЦИЯ: ставим "НЕТ" в случайное место при старте ---
+            function initNoButtonPosition() {
+                // Даём браузеру отрендерить кнопку, чтобы получить её размеры
+                requestAnimationFrame(() => {
+                    const pos = getRandomScreenPosition();
+                    noContainer.style.left = pos.x + 'px';
+                    noContainer.style.top = pos.y + 'px';
+                    // Убедимся, что transition включена
+                    noContainer.style.transition =
+                        'left 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.12s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                });
+            }
+
+            // --- СОБЫТИЯ ДЛЯ "НЕТ" ---
+            // Мышь
+            noBtn.addEventListener('mouseenter', function(e) {
+                e.preventDefault();
+                moveNoButton();
+            });
+
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                moveNoButton();
+            });
+
+            // Тач
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                moveNoButton();
+            }, { passive: false });
+
+            // Контекстное меню (правый клик)
+            noBtn.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                moveNoButton();
+            });
+
+            // Дополнительно: если курсор на контейнере (но не на кнопке) — тоже двигаем
+            noContainer.addEventListener('mouseenter', function(e) {
+                if (e.target === noBtn || noBtn.contains(e.target)) {
+                    moveNoButton();
+                }
+            });
+
+            // --- КНОПКА "ДА" ---
+            yesBtn.addEventListener('click', function() {
+                popup.classList.add('active');
+                spawnHearts(50);
+                // Спрячем кнопку "НЕТ", чтобы не мешала
+                noContainer.style.display = 'none';
+            });
+
+            // --- ЗАКРЫТИЕ ПОПАПА ---
+            closePopup.addEventListener('click', function() {
+                popup.classList.remove('active');
+                spawnHearts(25);
+                // Показываем "НЕТ" обратно
+                noContainer.style.display = 'block';
+                // Перемещаем её в новое место
+                setTimeout(moveNoButton, 50);
+            });
+
+            popup.addEventListener('click', function(e) {
+                if (e.target === popup) {
+                    popup.classList.remove('active');
+                    spawnHearts(20);
+                    noContainer.style.display = 'block';
+                    setTimeout(moveNoButton, 50);
+                }
+            });
+
+            // --- СЕРДЕЧКИ ---
+            function spawnHearts(count = 30) {
+                const emojis = ['❤️', '💖', '💗', '💕', '💘', '💝', '✨', '🌸'];
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'heart-particle';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    el.style.left = Math.random() * 100 + '%';
+                    el.style.fontSize = (16 + Math.random() * 28) + 'px';
+                    el.style.animationDuration = (3 + Math.random() * 5) + 's';
+                    el.style.animationDelay = (Math.random() * 1.5) + 's';
+                    el.style.opacity = 0.5 + Math.random() * 0.5;
+                    heartsContainer.appendChild(el);
+
+                    setTimeout(() => {
+                        if (el.parentNode) el.remove();
+                    }, 8000 + Math.random() * 2000);
+                }
+            }
+
+            // --- ПЕРИОДИЧЕСКИЙ ДОЖДЬ ИЗ СЕРДЕЧЕК ---
+            setInterval(() => {
+                if (!popup.classList.contains('active')) {
+                    spawnHearts(3);
+                }
+            }, 4000);
+
+            // --- ПРИ ЗАГРУЗКЕ ---
+            window.addEventListener('load', function() {
+                initNoButtonPosition();
+                setTimeout(() => spawnHearts(15), 500);
+            });
+
+            // --- ПРИ РЕСАЙЗЕ: пересчитываем позицию, если кнопка вылезла ---
+            let resizeTimeout;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => {
+                    const rect = noContainer.getBoundingClientRect();
+                    const winW = window.innerWidth;
+                    const winH = window.innerHeight;
+                    const padding = 16;
+                    let newLeft = parseFloat(noContainer.style.left) || 0;
+                    let newTop = parseFloat(noContainer.style.top) || 0;
+
+                    // Корректируем, если вылезла за границы
+                    if (rect.right > winW - padding) {
+                        newLeft = winW - rect.width - padding;
+                    }
+                    if (rect.bottom > winH - padding) {
+                        newTop = winH - rect.height - padding;
+                    }
+                    if (rect.left < padding) {
+                        newLeft = padding;
+                    }
+                    if (rect.top < padding) {
+                        newTop = padding;
+                    }
+
+                    if (newLeft !== parseFloat(noContainer.style.left) ||
+                        newTop !== parseFloat(noContainer.style.top)) {
+                        noContainer.style.left = newLeft + 'px';
+                        noContainer.style.top = newTop + 'px';
+                    }
+                }, 200);
+            });
+
+            console.log('💖 Ты будешь моим парнем? (Кнопка "НЕТ" теперь бегает по всему экрану!)');
+
+        })();
+    </script>
+
+</body>
+</html>
